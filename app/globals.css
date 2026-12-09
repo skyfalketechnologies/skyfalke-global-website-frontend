@@ -201,5 +201,65 @@ code {
   }
 }
 
+/* Christmas Decorations - Subtle Snowflakes (ported from src/index.css) */
+.christmas-decorations {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: -10px;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.6);
+  opacity: 0;
+  animation: snowfall linear infinite;
+  pointer-events: none;
+}
+
+@keyframes snowfall {
+  0% {
+    opacity: 0;
+    transform: translateY(0) rotate(0deg);
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100vh) rotate(360deg);
+  }
+}
+
+/* Christmas Decorations - Subtle Stars */
+.star {
+  position: absolute;
+  font-size: 0.875rem;
+  color: rgba(251, 191, 36, 0.4);
+  opacity: 0;
+  animation: twinkle ease-in-out infinite;
+  pointer-events: none;
+}
+
+.star-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: rgba(251, 191, 36, 0.4);
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.2);
+  }
+}
+
 /* All CSS styles are included above - no need to import from index.css */
 
