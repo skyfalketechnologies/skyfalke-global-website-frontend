@@ -109,6 +109,70 @@ export const CAPABILITY_PAGES = {
       { src: u('photo-1484417894907-623942c8ee29', 1200), alt: 'Cloud architecture visualization' },
     ],
   },
+  'cloud-ai': {
+    slug: 'cloud-ai',
+    title: 'Cloud & AI',
+    metaDescription:
+      'Google Cloud partner services for cloud foundations and AI, covering Vertex AI, Gemini and the data platform beneath them, built to run securely at scale.',
+    headline: 'Cloud and AI built as one platform',
+    lede: 'As a Google Cloud partner, we design the cloud foundations, data platform and AI services that let your teams build on Vertex AI and Gemini, without rebuilding infrastructure for each new use case.',
+    heroImage: { src: u('photo-1451187580459-43490279c0fa'), alt: 'Global network and cloud infrastructure' },
+    spotlightImage: { src: u('photo-1677442136019-21780ecad995', 1600), alt: 'Artificial intelligence visualization' },
+    stats: [
+      { value: 'Google Cloud', label: 'Partner-led architecture and delivery' },
+      { value: 'Elastic', label: 'Capacity that follows demand and cost' },
+      { value: 'Gemini-ready', label: 'Models, agents and grounding on Vertex AI' },
+    ],
+    pillars: ['Google Cloud foundations and landing zones', 'Vertex AI, Gemini and agent deployment', 'Data platform on BigQuery, with Looker and governance'],
+    googleProducts: ['Google Cloud', 'Vertex AI', 'Gemini', 'BigQuery', 'Looker'],
+    gallery: [
+      { src: u('photo-1484417894907-623942c8ee29', 1200), alt: 'Cloud architecture visualization' },
+      { src: u('photo-1558494949-ef010cbdcc31', 1200), alt: 'Server racks and infrastructure' },
+      { src: u('photo-1620712943543-bcc4688e7485', 1200), alt: 'AI neural network concept' },
+    ],
+  },
+  geospatial: {
+    slug: 'geospatial',
+    title: 'Geospatial',
+    metaDescription:
+      'Location intelligence that turns maps, sensor and field data into decisions on planning, logistics and operations.',
+    headline: 'Location intelligence for better decisions',
+    lede: 'We bring spatial data into the systems your teams already use, so planning, routing, asset management and field operations are guided by where things are and how they connect.',
+    heroImage: { src: u('photo-1486406146926-c627a92ad1ab'), alt: 'Aerial view of a city and its road network' },
+    spotlightImage: { src: u('photo-1520607162513-77705c0f0d4a', 1600), alt: 'Team reviewing data on screens' },
+    stats: [
+      { value: 'Spatial', label: 'Location data joined to business records' },
+      { value: 'Live', label: 'Maps that update with field and sensor feeds' },
+      { value: 'Actionable', label: 'Insight embedded in planning workflows' },
+    ],
+    pillars: ['Spatial data strategy and sourcing', 'Mapping platforms and analytics', 'Routing, site selection and asset tracking'],
+    gallery: [
+      { src: u('photo-1516321318423-f06f85e504b3', 1200), alt: 'Team workshop around a planning table' },
+      { src: u('photo-1461749280684-dccba630e2f6', 1200), alt: 'Data screens and code' },
+      { src: u('photo-1518770660439-4636190af475', 1200), alt: 'Technology detail' },
+    ],
+  },
+  construction: {
+    slug: 'construction',
+    title: 'Construction',
+    metaDescription:
+      'Digital delivery for construction projects, covering site visibility, cost control, safety and handover.',
+    headline: 'Digital delivery for projects that finish on time',
+    lede: 'We connect design, procurement, site and finance data so project teams see progress, cost and risk in one place, and can act before small issues become delays.',
+    heroImage: { src: u('photo-1504307651254-35680f356dfd'), alt: 'Construction site under development' },
+    spotlightImage: { src: u('photo-1516321318423-f06f85e504b3', 1600), alt: 'Project team planning around a table' },
+    stats: [
+      { value: 'Visible', label: 'Progress, cost and risk on one dashboard' },
+      { value: 'Controlled', label: 'Change orders and budgets tracked in real time' },
+      { value: 'Safer', label: 'Site reporting and compliance workflows' },
+    ],
+    pillars: ['Project controls and reporting', 'Site, safety and quality digitization', 'Procurement, asset and handover management'],
+    gallery: [
+      { src: u('photo-1486406146926-c627a92ad1ab', 1200), alt: 'Urban development and infrastructure' },
+      { src: u('photo-1558494949-ef010cbdcc31', 1200), alt: 'Infrastructure and technical systems' },
+      { src: u('photo-1484417894907-623942c8ee29', 1200), alt: 'Digital planning visualization' },
+    ],
+  },
 };
 
 export const CAPABILITY_SLUGS = Object.keys(CAPABILITY_PAGES);

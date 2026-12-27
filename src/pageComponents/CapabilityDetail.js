@@ -1,11 +1,19 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { HiOutlineArrowRight, HiOutlineArrowUpRight } from 'react-icons/hi2';
+import { SiGooglebigquery, SiGooglecloud, SiLooker } from 'react-icons/si';
 import { getAllCapabilityPages } from '@/data/capabilityPages';
 import { OverviewSection, PracticesSection, RelatedLinksSection } from '@/components/marketing/ContentExpansionSections';
 
+// Logos available in the icon set. Products without one are shown as a name only.
+const GOOGLE_PRODUCT_ICONS = {
+  'Google Cloud': SiGooglecloud,
+  BigQuery: SiGooglebigquery,
+  Looker: SiLooker,
+};
+
 export default function CapabilityDetail({ capability }) {
-  const { slug, title, headline, lede, heroImage, spotlightImage, stats, pillars, gallery, overview = [], practices = [] } = capability;
+  const { slug, title, headline, lede, heroImage, spotlightImage, stats, pillars, gallery, overview = [], practices = [], googleProducts = [] } = capability;
   const related = getAllCapabilityPages().filter((p) => p.slug !== slug);
 
   return (
@@ -51,6 +59,37 @@ export default function CapabilityDetail({ capability }) {
           </ul>
         </div>
       </section>
+
+      {googleProducts.length > 0 ? (
+        <section className="bg-[#0B1220] py-16 text-white">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60">Google Cloud partner</p>
+                <h2 className="mt-3 text-2xl font-nexa-heavy tracking-tight sm:text-3xl">Built on Google Cloud</h2>
+              </div>
+              <img src="/images/logos/google-cloud-partner.svg" alt="Google Cloud Partner" width={132} height={36} className="h-9 w-auto" />
+            </div>
+            <ul className="mt-10 grid grid-cols-2 gap-px bg-white/10 sm:grid-cols-3 lg:grid-cols-5">
+              {googleProducts.map((name) => {
+                const Icon = GOOGLE_PRODUCT_ICONS[name];
+                return (
+                  <li key={name} className="flex min-h-[9rem] flex-col items-center justify-center gap-4 bg-[#0B1220] px-6 py-8 text-center">
+                    {Icon ? (
+                      <>
+                        <Icon className="h-8 w-8 text-white" aria-hidden />
+                        <span className="text-sm font-semibold text-white/85">{name}</span>
+                      </>
+                    ) : (
+                      <span className="text-lg font-nexa-heavy tracking-tight text-white/90">{name}</span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+      ) : null}
 
       <PracticesSection practices={practices} />
 

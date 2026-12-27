@@ -397,19 +397,19 @@ export function generateJobMetadata(job) {
  */
 export const pageMetadata = {
   home: generateMetadata({
-    title: 'Digital Transformation & Marketing in Africa | Skyfalke',
+    title: 'Skyfalke | Technology, Marketing & Communications',
     titleAbsolute: true,
-    description: SITE_META_DESCRIPTION,
+    description: 'Skyfalke helps businesses grow through technology, software development, cloud, AI, digital marketing and communications. Discover smarter ways to work and grow.',
     keywords:
       'digital growth partner, business automation Kenya, SEO and digital ads, CRM workflows, AI roadmap, digital transformation Africa, Skyfalke',
     url: `${BASE_URL}/`,
     canonical: `${BASE_URL}/`,
     image:
       'https://ik.imagekit.io/g3nahgeeu/hero/skyfalke-digital-tech-firm.webp?tr=w-1200,h-630,f-auto,q-auto:good',
-    ogTitle: 'Digital Transformation & Marketing in Africa | Skyfalke',
-    ogDescription: SITE_META_DESCRIPTION,
-    twitterTitle: 'Digital Transformation & Marketing in Africa | Skyfalke',
-    twitterDescription: SITE_META_DESCRIPTION,
+    ogTitle: 'Skyfalke | Technology That Moves Business Forward',
+    ogDescription: 'We bring technology, marketing and communications together to help businesses solve challenges, reach more customers and unlock new opportunities for growth.',
+    twitterTitle: 'Skyfalke | Technology, Marketing & Business Growth',
+    twitterDescription: 'Better technology. Smarter marketing. Stronger businesses. Discover how Skyfalke helps organisations move forward.',
   }),
 
   about: generateMetadata({

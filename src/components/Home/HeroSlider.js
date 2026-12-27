@@ -1,13 +1,10 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { FaArrowRight } from 'react-icons/fa';
 import { useStrategyCallModal } from '@/contexts/StrategyCallModalContext';
-
-const SERIF = "[font-family:Georgia,'Times_New_Roman',serif]";
 
 const stagger = {
   hidden: {},
@@ -26,13 +23,16 @@ export default function HeroSlider() {
     <section className="bg-white" aria-labelledby="hero-heading">
       {/* Full-bleed photograph with copy */}
       <div className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#0B1220] pt-32 pb-14 md:pb-20">
-        <Image
-          src="/images/hero/hero.webp"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="-z-20 object-cover object-[68%_center]"
+        <video
+          src="/resources/videos/hero-video.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden
+          tabIndex={-1}
+          className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-[68%_center]"
         />
         {/* Even tint on small screens, where copy spans the full width; left-to-right fade on desktop */}
         <div
@@ -50,26 +50,38 @@ export default function HeroSlider() {
           <motion.div className="max-w-xl" variants={stagger} initial="hidden" animate="show">
             <motion.p
               variants={fadeUp}
-              className="mb-6 border-l-2 border-[#e0ae00] pl-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-white"
+              className="mb-6 flex items-center gap-2.5 font-nexa-heavy text-base tracking-wide text-white/90"
             >
-              Digital Growth Partner
+              <motion.span
+                aria-hidden
+                className="h-1.5 w-1.5 rounded-full bg-[#e0ae00]"
+                initial={{ scale: 0, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              />
+              <motion.span
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              >
+                Digital Growth Partner
+              </motion.span>
             </motion.p>
 
             <motion.h1
               id="hero-heading"
               variants={fadeUp}
-              className={`${SERIF} mb-6 text-[2.75rem] font-normal leading-[1.08] tracking-[-0.01em] text-white sm:text-6xl lg:text-[4.25rem]`}
+              className="font-nexa-heavy mb-6 text-[2.75rem] font-normal leading-[1.08] tracking-[-0.01em] text-white sm:text-6xl lg:text-[4.25rem]"
             >
-              Reinvent What&apos;s Possible for Your Business
+              Make Your Next Move <span className="text-[#e0ae00]">Count</span>.
             </motion.h1>
 
             <motion.p
               variants={fadeUp}
               className="mb-9 max-w-[32rem] text-base leading-relaxed text-white/85 sm:text-lg"
             >
-              We help ambitious organisations modernise technology, accelerate revenue,
-              and operate at higher efficiency - with one accountable partner across
-              strategy and delivery.
+              We bring technology, marketing and business expertise together to help
+              organisations work smarter, connect better and unlock new opportunities.
             </motion.p>
 
             <motion.div
@@ -79,17 +91,17 @@ export default function HeroSlider() {
               <button
                 type="button"
                 onClick={() => openModal({ intent: 'strategy' })}
-                className="group inline-flex items-center justify-center gap-2 bg-[#e0ae00] px-7 py-3.5 text-sm font-semibold tracking-tight text-[#0B1220] transition-colors hover:bg-[#c99d00] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:bg-[#b38b00]"
+                className="group inline-flex h-12 min-w-[12rem] items-center justify-center gap-3 border border-[#e0ae00] bg-[#e0ae00] px-8 font-nexa-heavy text-sm tracking-wide text-[#0B1220] shadow-[0_10px_30px_-12px_rgba(224,174,0,0.55)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-[#c99d00] hover:shadow-[0_14px_34px_-12px_rgba(224,174,0,0.65)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:translate-y-0 active:bg-[#b38b00]"
               >
-                Talk to Our Team
-                <FaArrowRight className="shrink-0 text-xs transition-transform group-hover:translate-x-0.5" aria-hidden />
+                Lets Talk
+                <FaArrowRight className="shrink-0 text-[11px] transition-transform duration-200 group-hover:translate-x-1" aria-hidden />
               </button>
               <Link
                 href="/how-we-work"
-                className="group inline-flex items-center gap-2 border-b border-white/50 pb-1 text-sm font-semibold tracking-tight text-white transition-colors hover:border-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                className="group inline-flex h-12 min-w-[12rem] items-center justify-center gap-3 border border-white/60 bg-transparent px-8 font-nexa-heavy text-sm tracking-wide text-white transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:translate-y-0"
               >
-                View Our Work
-                <FaArrowRight className="shrink-0 text-xs transition-transform group-hover:translate-x-0.5" aria-hidden />
+                Our Work
+                <FaArrowRight className="shrink-0 text-[11px] transition-transform duration-200 group-hover:translate-x-1" aria-hidden />
               </Link>
             </motion.div>
           </motion.div>

@@ -3,76 +3,89 @@ import { FaUserTimes, FaUnlink, FaCompass, FaChartLine } from 'react-icons/fa';
 
 const cards = [
   {
-    title: 'Unreliable freelancers',
+    title: 'Unreliable service providers',
+    description: 'Finding people who deliver on their promises is harder than it should be.',
     icon: FaUserTimes,
-    alt: 'Icon representing inconsistent freelance support',
+    alt: 'Icon representing unreliable service providers',
   },
   {
-    title: 'Disconnected services',
+    title: 'Too many disconnected solutions',
+    description: "Different providers, tools and platforms that don't work together.",
     icon: FaUnlink,
-    alt: 'Icon representing fragmented tools and vendors',
+    alt: 'Icon representing disconnected solutions',
   },
   {
-    title: 'No clear strategy',
+    title: 'No clear direction',
+    description: 'Uncertainty about which technologies, strategies or investments will actually make a difference.',
     icon: FaCompass,
-    alt: 'Icon representing lack of strategic direction',
+    alt: 'Icon representing lack of direction',
   },
   {
-    title: 'Poor ROI visibility',
+    title: 'Little to show for your investment',
+    description: "Spending on technology and marketing without knowing what's working or delivering results.",
     icon: FaChartLine,
-    alt: 'Icon representing unclear return on marketing and technology spend',
+    alt: 'Icon representing unclear return on investment',
   },
 ];
 
 export default function HomeProblemSection() {
   return (
-    <section
-      className="section-padding bg-gradient-to-br from-[#303661] to-[#011BE0] border-b border-white/10"
-      aria-labelledby="problem-heading"
-    >
-      <div className="container-custom max-w-4xl mx-auto text-center mb-12 sm:mb-16">
-        <h2
-          id="problem-heading"
-          className="text-2xl sm:text-3xl md:text-[2rem] font-bold text-white tracking-tight leading-snug mb-6"
-        >
-          You Know Your Business Needs to Evolve, But Where Do You Start?
-        </h2>
-        <p className="text-base sm:text-lg text-white/85 leading-relaxed max-w-3xl mx-auto mb-2">
-          You&apos;ve probably thought about improving your website, running digital campaigns, or adopting new tools
-          like AI.
-        </p>
-        <p className="text-base sm:text-lg text-white/85 leading-relaxed max-w-3xl mx-auto mb-8">
-          But instead, you&apos;re stuck with:
-        </p>
-      </div>
-
+    <section className="bg-[#0B1220] py-20 sm:py-24" aria-labelledby="problem-heading">
       <div className="container-custom">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 max-w-6xl mx-auto">
+        <div className="mx-auto max-w-4xl text-center">
+          <p className="font-nexa-heavy text-sm tracking-wide text-[#e0ae00]">The challenge</p>
+          <h2
+            id="problem-heading"
+            className="mt-4 font-nexa-heavy text-3xl leading-tight tracking-tight text-white sm:text-4xl md:text-[2.75rem]"
+          >
+            You Know Your Business <span className="text-[#e0ae00]">Can Do More.</span> So What&apos;s Holding It Back?
+          </h2>
+          <p className="mx-auto mt-6 max-w-3xl text-base leading-relaxed text-white/75 sm:text-lg">
+            Growing a business today means keeping up with technology, reaching the right customers and finding better
+            ways to operate. But knowing what needs to change and knowing where to start are two different things.
+          </p>
+          <p className="mt-10 font-nexa-heavy text-xl text-white sm:text-2xl">Sound familiar?</p>
+        </div>
+
+        <div className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {cards.map((card, index) => {
             const Icon = card.icon;
             return (
               <article
                 key={card.title}
                 data-aos="fade-up"
-                data-aos-delay={index * 50}
-                className="border border-white/20 bg-white/10 p-4 sm:p-6 text-center hover:border-white/40 transition-colors"
+                data-aos-delay={index * 60}
+                className="group relative flex flex-col bg-white/[0.06] p-6 transition-all duration-300 hover:-translate-y-1 hover:bg-white/[0.1] sm:p-7"
               >
-                <div
-                  className="w-11 h-11 sm:w-12 sm:h-12 mx-auto mb-3 sm:mb-4 flex items-center justify-center rounded-sm bg-white border border-white/30 text-[#011BE0]"
-                  role="img"
-                  aria-label={card.alt}
-                >
-                  <Icon className="text-lg" aria-hidden />
+                <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-50 bg-[#e0ae00] transition-transform duration-300 group-hover:scale-x-100" aria-hidden />
+                <div className="flex items-center justify-between">
+                  <div
+                    className="flex h-12 w-12 items-center justify-center bg-[#e0ae00] text-[#0B1220]"
+                    role="img"
+                    aria-label={card.alt}
+                  >
+                    <Icon className="text-lg" aria-hidden />
+                  </div>
+                  <span className="font-nexa-heavy text-3xl text-white/20" aria-hidden>
+                    0{index + 1}
+                  </span>
                 </div>
-                <h3 className="text-sm sm:text-base font-semibold text-white leading-snug">{card.title}</h3>
+                <h3 className="mt-6 font-nexa-heavy text-lg leading-snug text-white">{card.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-white/70">{card.description}</p>
               </article>
             );
           })}
         </div>
 
-        <p className="text-center mt-12 text-lg sm:text-xl font-semibold text-white max-w-2xl mx-auto leading-snug">
-          You don&apos;t need more vendors. You need a partner.
-        </p>
+        <div className="mx-auto mt-16 max-w-4xl bg-white/[0.06] px-6 py-10 text-center sm:px-10 sm:py-12">
+          <p className="font-nexa-heavy text-xl leading-snug text-white sm:text-2xl">
+            You don&apos;t need another vendor. You need a <span className="text-[#e0ae00]">partner</span> who understands the bigger picture.
+          </p>
+          <p className="mt-4 text-base leading-relaxed text-white/80 sm:text-lg">
+            That&apos;s where Skyfalke comes in. We bring technology, marketing and strategy together to help you make
+            better decisions and achieve more.
+          </p>
+        </div>
       </div>
     </section>
   );
