@@ -92,6 +92,7 @@ const Footer = () => {
     {
       title: 'Products',
       links: [
+        { name: 'All Products', href: '/products' },
         { name: 'Skyfalke Sign', href: '/products/skyfalke-sign' },
         { name: 'Skyfalke Cloud', href: 'https://skyfalke.co.ke/', external: true },
         { name: 'Skyfalke Connect', href: '/products/skyfalke-connect' },
@@ -148,189 +149,146 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="relative border-t border-white/10 bg-[#0c0f14] text-white">
+    <footer className="relative bg-[#0c0f14] text-white">
+      {/* CTA band */}
+      <div className="border-b border-white/10">
+        <div className="container-custom flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
+          <p className="font-nexa-heavy text-2xl leading-snug tracking-tight text-white sm:text-3xl">
+            Ready to reinvent what&apos;s possible for your business?
+          </p>
+          <Link
+            href="/schedule-consultation"
+            className="inline-flex shrink-0 items-center justify-center self-start bg-[#e0ae00] px-8 py-3.5 font-nexa-heavy text-sm tracking-wide text-[#0c0f14] transition-colors hover:bg-[#c99a00] md:self-auto"
+          >
+            Talk to Our Team
+          </Link>
+        </div>
+      </div>
 
-      <div className="relative z-10">
-        {/* CTA strip */}
-        <div className="border-b border-white/10">
-          <div className="container-custom flex flex-col gap-5 py-10 md:flex-row md:items-center md:justify-between">
-            <p className="max-w-xl font-nexa-heavy text-xl tracking-tight text-white sm:text-2xl">
-              Ready to reinvent what&apos;s possible for your business?
+      {/* Main */}
+      <div className="container-custom py-16">
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-12">
+          {/* Brand, contact, newsletter */}
+          <div className="lg:col-span-4">
+            <img src="/images/logos/logo.svg" alt="Skyfalke" width={160} height={40} className="h-9 w-auto brightness-0 invert" loading="lazy" />
+            <p className="mt-6 max-w-xs text-sm leading-relaxed text-zinc-400">
+              Pan-African technology and marketing partner helping businesses grow.
             </p>
-            <Link
-              href="/schedule-consultation"
-              className="inline-flex shrink-0 items-center justify-center gap-2 self-start bg-[#e0ae00] px-7 py-3.5 text-sm font-semibold tracking-tight text-[#0c0f14] transition-colors hover:bg-[#c99a00] md:self-auto"
-            >
-              Talk to Our Team
-            </Link>
-          </div>
-        </div>
 
-        <div className="container-custom pt-14 pb-10">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10 xl:gap-14">
-            {/* Link columns */}
-            <div className="grid grid-cols-2 gap-10 sm:grid-cols-5 lg:col-span-8 lg:gap-8">
-              {footerSections.map((section) => (
-                <div key={section.title}>
-                  <h2 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-500">
-                    {section.title}
-                  </h2>
-                  <ul className="mt-5 space-y-3">
-                    {section.links.map((link) => {
-                      if (!link.href) return null;
-                      return (
-                        <li key={link.name}>
-                          <Link
-                            href={link.href}
-                            target={link.external ? '_blank' : undefined}
-                            rel={link.external ? 'noopener noreferrer' : undefined}
-                            className="text-sm text-zinc-300 transition-colors hover:text-white"
-                          >
-                            {link.name}
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              ))}
-            </div>
-
-            {/* Newsletter */}
-            <div className="lg:col-span-4">
-              <div className="border border-white/10 bg-[#12161d] p-7">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#e0ae00]/80">
-                  Newsletter
-                </p>
-                <h2 className="mt-2 text-base font-semibold leading-snug tracking-tight text-white">
-                  Stay ahead of what matters
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                  Concise updates on strategy, technology, and client work — delivered to your inbox.
-                </p>
-
-                <form onSubmit={handleSubscribe} className="mt-6 space-y-3">
-                  <label htmlFor="footer-newsletter-email" className="block text-xs font-medium text-zinc-400">
-                    Work email address
-                  </label>
-                  <input
-                    id="footer-newsletter-email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@company.com"
-                    className="w-full border border-white/15 bg-[#0c0f14] px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-[#e0ae00]/60 focus:outline-none focus:ring-1 focus:ring-[#e0ae00]/40"
-                    required
-                    disabled={isSubmitting}
-                    autoComplete="email"
-                  />
-                  <button
-                    type="submit"
-                    className={`inline-flex w-full items-center justify-center gap-2 px-5 py-3 text-sm font-semibold tracking-tight transition-colors ${
-                      submitStatus === 'success'
-                        ? 'bg-emerald-600 text-white'
-                        : 'bg-[#e0ae00] text-[#0c0f14] hover:bg-[#c99a00]'
-                    }`}
-                    disabled={isSubmitting || submitStatus === 'success'}
+            <ul className="mt-8 space-y-3">
+              {contactLines.map((item) => (
+                <li key={item.text}>
+                  <a
+                    href={item.href}
+                    target={item.external ? '_blank' : undefined}
+                    rel={item.external ? 'noopener noreferrer' : undefined}
+                    className="group inline-flex max-w-full items-start gap-3 text-sm text-zinc-300 transition-colors hover:text-white"
                   >
-                    {isSubmitting ? (
-                      <>
-                        <FaSpinner className="animate-spin" aria-hidden />
-                        <span>Sending…</span>
-                      </>
-                    ) : submitStatus === 'success' ? (
-                      <>
-                        <FaCheckCircle aria-hidden />
-                        <span>You&apos;re subscribed</span>
-                      </>
-                    ) : (
-                      <>
-                        <span>Subscribe</span>
-                        <FaPaperPlane className="opacity-90" size={13} aria-hidden />
-                      </>
-                    )}
-                  </button>
+                    <item.icon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#e0ae00] transition-transform group-hover:scale-110" aria-hidden />
+                    <span className="break-words">{item.text}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
 
-                  {submitStatus === 'success' && (
-                    <p className="flex items-start gap-2 text-xs text-emerald-400/95">
-                      <FaCheckCircle className="mt-0.5 shrink-0" aria-hidden />
-                      <span>Thank you — we&apos;ll be in touch.</span>
-                    </p>
+            <div className="mt-10">
+              <p className="font-nexa-heavy text-sm tracking-wide text-white">Newsletter</p>
+              <form onSubmit={handleSubscribe} className="mt-4 flex gap-2">
+                <label htmlFor="footer-newsletter-email" className="sr-only">
+                  Work email address
+                </label>
+                <input
+                  id="footer-newsletter-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Your email"
+                  className="min-w-0 flex-1 bg-white/[0.06] px-3 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:ring-1 focus:ring-[#e0ae00]/60"
+                  required
+                  disabled={isSubmitting}
+                  autoComplete="email"
+                />
+                <button
+                  type="submit"
+                  aria-label="Subscribe"
+                  className="inline-flex shrink-0 items-center justify-center bg-[#e0ae00] px-4 text-[#0c0f14] transition-colors hover:bg-[#c99a00] disabled:opacity-60"
+                  disabled={isSubmitting || submitStatus === 'success'}
+                >
+                  {isSubmitting ? (
+                    <FaSpinner className="animate-spin" aria-hidden />
+                  ) : submitStatus === 'success' ? (
+                    <FaCheckCircle aria-hidden />
+                  ) : (
+                    <FaPaperPlane size={12} aria-hidden />
                   )}
-
-                  {submitStatus === 'error' && (
-                    <p className="flex items-start gap-2 text-xs text-red-300/95">
-                      <FaTimesCircle className="mt-0.5 shrink-0" aria-hidden />
-                      <span>{errorMessage}</span>
-                    </p>
-                  )}
-                </form>
-              </div>
-
-              <ul className="mt-6 space-y-3 border-t border-white/10 pt-6">
-                {contactLines.map((item) => (
-                  <li key={item.text}>
-                    <a
-                      href={item.href}
-                      target={item.external ? '_blank' : undefined}
-                      rel={item.external ? 'noopener noreferrer' : undefined}
-                      className="group inline-flex max-w-full items-start gap-3 text-sm text-zinc-300 transition-colors hover:text-white"
-                    >
-                      <item.icon className="mt-0.5 h-4 w-4 shrink-0 text-[#e0ae00]/90 transition-colors group-hover:text-[#e0ae00]" aria-hidden />
-                      <span className="break-words">{item.text}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
+                </button>
+              </form>
+              {submitStatus === 'success' && <p className="mt-2 text-xs text-emerald-400">Thanks, you&apos;re subscribed.</p>}
+              {submitStatus === 'error' && <p className="mt-2 text-xs text-red-300">{errorMessage}</p>}
             </div>
           </div>
+
+          {/* Link columns */}
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-8 lg:grid-cols-5 lg:gap-8">
+            {footerSections.map((section) => (
+              <div key={section.title}>
+                <h2 className="font-nexa-heavy text-sm tracking-wide text-white">{section.title}</h2>
+                <ul className="mt-5 space-y-3">
+                  {section.links.map((link) => {
+                    if (!link.href) return null;
+                    return (
+                      <li key={link.name}>
+                        <Link
+                          href={link.href}
+                          target={link.external ? '_blank' : undefined}
+                          rel={link.external ? 'noopener noreferrer' : undefined}
+                          className="text-sm text-zinc-400 transition-colors hover:text-[#e0ae00]"
+                        >
+                          {link.name}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </nav>
         </div>
+      </div>
 
-        {/* Bottom bar */}
-        <div className="border-t border-white/10 bg-[#090b0f]">
-          <div className="container-custom flex flex-col gap-6 py-6 md:flex-row md:items-center md:justify-between md:gap-8">
-            <div className="flex flex-col items-center gap-4 md:flex-row md:items-center md:gap-6">
-              <p className="text-center text-xs text-zinc-500 md:text-left">
-                © {currentYear} Skyfalke Limited. All rights reserved.
-              </p>
-            </div>
+      {/* Bottom bar */}
+      <div className="border-t border-white/10">
+        <div className="container-custom flex flex-col gap-6 py-7 md:flex-row md:items-center md:justify-between">
+          <p className="text-center text-xs text-zinc-500 md:text-left">
+            © {currentYear} Skyfalke Limited. All rights reserved.
+          </p>
 
-            <nav
-              aria-label="Policies and sitemap"
-              className="flex flex-wrap items-center justify-center gap-x-1 gap-y-2 text-xs text-zinc-500 md:justify-end"
-            >
-              <Link href="/privacy" className="inline-flex items-center gap-1.5 px-2 py-1 text-zinc-400 transition-colors hover:text-white">
-                <FaShieldAlt className="opacity-70" size={12} aria-hidden />
-                Privacy
-              </Link>
-              <span className="text-zinc-700" aria-hidden>
-                ·
-              </span>
-              <Link href="/terms" className="px-2 py-1 text-zinc-400 transition-colors hover:text-white">
-                Terms
-              </Link>
-              <span className="text-zinc-700" aria-hidden>
-                ·
-              </span>
-              <Link href="/site-map" className="px-2 py-1 text-zinc-400 transition-colors hover:text-white">
-                Sitemap
-              </Link>
-            </nav>
+          <nav aria-label="Policies and sitemap" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-zinc-500 md:justify-end">
+            <Link href="/privacy" className="inline-flex items-center gap-1.5 text-zinc-400 transition-colors hover:text-white">
+              <FaShieldAlt className="opacity-70" size={11} aria-hidden />
+              Privacy
+            </Link>
+            <Link href="/terms" className="text-zinc-400 transition-colors hover:text-white">
+              Terms
+            </Link>
+            <Link href="/site-map" className="text-zinc-400 transition-colors hover:text-white">
+              Sitemap
+            </Link>
+          </nav>
 
-            <div className="flex justify-center gap-2 md:justify-end">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.name}
-                  className="flex h-9 w-9 items-center justify-center border border-white/10 text-zinc-400 transition-colors hover:border-white/20 hover:text-white"
-                >
-                  <social.icon size={16} />
-                </a>
-              ))}
-            </div>
+          <div className="flex justify-center gap-1 md:justify-end">
+            {socialLinks.map((social) => (
+              <a
+                key={social.name}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.name}
+                className="flex h-9 w-9 items-center justify-center rounded-full text-zinc-400 transition-colors hover:bg-white/10 hover:text-[#e0ae00]"
+              >
+                <social.icon size={15} />
+              </a>
+            ))}
           </div>
         </div>
       </div>

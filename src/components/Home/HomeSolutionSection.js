@@ -14,21 +14,21 @@ import { useStrategyCallModal } from '@/contexts/StrategyCallModalContext';
 const SOLUTION_SECTION_IMAGE =
   'https://ik.imagekit.io/g3nahgeeu/software-icons.webp';
 
-const bullets = [
+const pillars = [
   {
-    line: 'Build a strong, credible online presence',
+    title: 'Build a Stronger Digital Presence',
     Icon: HiOutlineGlobeAlt,
   },
   {
-    line: 'Attract and convert high-quality customers',
+    title: 'Attract More Customers and Grow Revenue',
     Icon: HiOutlineUserGroup,
   },
   {
-    line: 'Streamline operations with smart systems',
+    title: 'Make Your Business Work Smarter',
     Icon: HiOutlineCog6Tooth,
   },
   {
-    line: 'Implement modern tools (including AI)',
+    title: 'Unlock the Power of Modern Technology',
     Icon: HiOutlineCpuChip,
   },
 ];
@@ -66,18 +66,25 @@ export default function HomeSolutionSection() {
               id="solution-heading"
               className="text-2xl sm:text-3xl md:text-[2rem] font-bold text-primary-600 tracking-tight leading-snug mb-6"
             >
-              We Don&apos;t Just Build Systems - We Build Growth Engines
+              We Help You Build a Business That&apos;s Ready for More.
             </h2>
-            <ul className="space-y-4 mb-8">
-              {bullets.map(({ line, Icon }) => (
-                <li key={line} className="flex gap-4 text-gray-700 text-base sm:text-lg leading-relaxed">
+            <p className="text-gray-700 text-base sm:text-lg leading-relaxed mb-8">
+              We bring technology, marketing and strategy together to help your business attract more customers, work
+              more efficiently and create new opportunities for growth.
+            </p>
+            <ul className="grid gap-3 sm:grid-cols-2 mb-10">
+              {pillars.map(({ title, Icon }) => (
+                <li
+                  key={title}
+                  className="group flex items-center gap-4 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
+                >
                   <span
-                    className="mt-0.5 shrink-0 flex h-10 w-10 items-center justify-center rounded-sm border border-gray-200 bg-white text-[#303661] shadow-sm"
+                    className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#303661] text-[#e0ae00] transition-colors duration-300 group-hover:bg-[#0B1220]"
                     aria-hidden
                   >
-                    <Icon className="h-5 w-5" strokeWidth={1.5} />
+                    <Icon className="h-6 w-6" strokeWidth={1.5} />
                   </span>
-                  <span className="pt-1.5">{line}</span>
+                  <span className="font-semibold text-[#0B1220] text-[15px] sm:text-base leading-snug">{title}</span>
                 </li>
               ))}
             </ul>

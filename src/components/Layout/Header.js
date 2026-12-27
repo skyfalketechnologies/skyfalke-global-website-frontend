@@ -6,131 +6,157 @@ import { usePathname } from 'next/navigation';
 import {
   HiBars3,
   HiChevronDown,
-  HiOutlineAcademicCap,
   HiOutlineArrowRight,
-  HiOutlineBanknotes,
-  HiOutlineBuildingOffice,
-  HiOutlineChevronRight,
-  HiOutlineCircleStack,
-  HiOutlineCloud,
-  HiOutlineCube,
-  HiOutlineDocumentChartBar,
-  HiOutlineFilm,
-  HiOutlineFlag,
-  HiOutlineGlobeAmericas,
-  HiOutlineHeart,
-  HiOutlineMap,
   HiOutlinePhone,
-  HiOutlinePresentationChartLine,
-  HiOutlineScale,
-  HiOutlineServerStack,
-  HiOutlineShieldCheck,
-  HiOutlineShoppingBag,
-  HiOutlineSparkles,
-  HiOutlineSquares2X2,
-  HiOutlineSun,
-  HiOutlineTruck,
-  HiOutlineUsers,
-  HiOutlineWrenchScrewdriver,
-  HiOutlinePencilSquare,
   HiXMark,
 } from 'react-icons/hi2';
 import { useStrategyCallModal } from '@/contexts/StrategyCallModalContext';
 
 const TRANSITION = 'transition-all duration-200 ease-out';
 
-const industries = [
-  { name: 'Agriculture', href: '/industries/agriculture', description: 'Supply chains, agritech, and rural commerce.', Icon: HiOutlineSun },
-  { name: 'Law & Justice', href: '/industries/law-justice', description: 'Legal operations, compliance, and secure systems.', Icon: HiOutlineScale },
-  { name: 'Automobile', href: '/industries/automobile', description: 'Connected mobility and customer experience.', Icon: HiOutlineCube },
-  { name: 'Education', href: '/industries/education', description: 'Digital learning at institutional scale.', Icon: HiOutlineAcademicCap },
-  { name: 'Engineering & Construction', href: '/industries/engineering-construction', description: 'Delivery, safety, and capital efficiency.', Icon: HiOutlineWrenchScrewdriver },
-  { name: 'Financial Services', href: '/industries/financial-services', description: 'Trust, risk, and omnichannel service.', Icon: HiOutlineBanknotes },
-  { name: 'Health Care', href: '/industries/health-care', description: 'Clinical workflows and patient journeys.', Icon: HiOutlineHeart },
-  { name: 'Logistics', href: '/industries/logistics', description: 'Network design, visibility, and resilience.', Icon: HiOutlineTruck },
-  { name: 'Public Service', href: '/industries/public-service', description: 'Citizen services and secure infrastructure.', Icon: HiOutlineShieldCheck },
-  { name: 'Retail', href: '/industries/retail', description: 'Omnichannel commerce and loyalty.', Icon: HiOutlineShoppingBag },
-  { name: 'Real Estate', href: '/industries/real-estate', description: 'Portfolios, transactions, and experience.', Icon: HiOutlineBuildingOffice },
-  { name: 'Media & Communications', href: '/industries/media-communications', description: 'Audience, content, and monetization.', Icon: HiOutlineFilm },
-];
-
-const INDUSTRY_COLUMN_LABELS = ['Primary sectors', 'Regulated & enterprise', 'Consumer & networks'];
-
-const INDUSTRY_CHUNKS = [
-  industries.slice(0, 4),
-  industries.slice(4, 8),
-  industries.slice(8, 12),
-];
-
-const capabilities = [
-  { name: 'AI', href: '/capabilities/ai', description: 'Strategy, governance, and responsible adoption.', badge: 'New', Icon: HiOutlineSparkles },
-  { name: 'Digital', href: '/capabilities/digital', description: 'Products, channels, and operating models.', Icon: HiOutlineSquares2X2 },
-  { name: 'Data & Technology', href: '/capabilities/data-technology', description: 'Platforms, analytics, and engineering.', badge: 'Trending', Icon: HiOutlineCircleStack },
-  { name: 'Marketing & Sales', href: '/capabilities/marketing-sales', description: 'Growth, revenue, and commercial excellence.', Icon: HiOutlinePresentationChartLine },
-  { name: 'Managed Services', href: '/capabilities/managed-services', description: 'Run, secure, and continuously improve.', Icon: HiOutlineServerStack },
-];
-
-const CAPABILITY_COLUMN_LABELS = ['Strategy & platforms', 'Commercial & analytics', 'Managed operations'];
-
-const CAPABILITY_CHUNKS = [capabilities.slice(0, 2), capabilities.slice(2, 4), capabilities.slice(4, 5)];
-
-const howWeWork = [
-  { name: 'Solutions', href: '/how-we-work/solutions', description: 'What we deliver across the stack.', Icon: HiOutlineSquares2X2 },
-  { name: 'Case Studies', href: '/how-we-work/case-studies', description: 'Evidence of outcomes and impact.', Icon: HiOutlineDocumentChartBar },
-  { name: 'From Idea to Impact', href: '/how-we-work/from-idea-to-impact', description: 'How engagements move end to end.', Icon: HiOutlineMap },
-  { name: 'All How We Work', href: '/how-we-work', description: 'Explore the full delivery model.', Icon: HiOutlineArrowRight },
-];
-
-const aboutUs = [
-  { name: 'Our Commitments', href: '/about-us/commitments', description: 'Principles that guide our work.', Icon: HiOutlineFlag },
-  { name: 'Our Diverse Meritocracy', href: '/about-us/meritocracy', description: 'Talent, equity, and performance.', Icon: HiOutlineUsers },
-  { name: 'Social Responsibility', href: '/about-us/social-responsibility', description: 'Communities and stakeholders.', Icon: HiOutlineGlobeAmericas },
-  { name: 'Environmental Sustainability', href: '/about-us/environmental-sustainability', description: 'Climate and resource stewardship.', Icon: HiOutlineCloud },
-  { name: 'All About Us', href: '/about-us', description: 'Explore our mission, culture, and values.', Icon: HiOutlineArrowRight },
-];
-
-const products = [
+// Menu content, grouped by theme so each dropdown scans in one pass.
+const industryGroups = [
   {
-    name: 'Skyfalke Sign',
-    href: '/products/skyfalke-sign',
-    description: 'Legally binding electronic signatures for teams and enterprises.',
-    badge: 'New',
-    Icon: HiOutlinePencilSquare,
+    label: 'Commerce & finance',
+    items: [
+      { name: 'Financial Services', href: '/industries/financial-services', description: 'Trust, risk, and omnichannel service.' },
+      { name: 'Retail', href: '/industries/retail', description: 'Omnichannel commerce and loyalty.' },
+      { name: 'Real Estate', href: '/industries/real-estate', description: 'Portfolios, transactions, and experience.' },
+      { name: 'Media & Communications', href: '/industries/media-communications', description: 'Audience, content, and monetization.' },
+    ],
   },
   {
-    name: 'Skyfalke Cloud',
-    href: 'https://skyfalke.co.ke/',
-    description: 'Cloud infrastructure and managed hosting solutions.',
-    Icon: HiOutlineCloud,
-    external: true,
+    label: 'Public & social',
+    items: [
+      { name: 'Health Care', href: '/industries/health-care', description: 'Clinical workflows and patient journeys.' },
+      { name: 'Education', href: '/industries/education', description: 'Digital learning at institutional scale.' },
+      { name: 'Public Service', href: '/industries/public-service', description: 'Citizen services and secure infrastructure.' },
+      { name: 'Law & Justice', href: '/industries/law-justice', description: 'Legal operations, compliance, and secure systems.' },
+    ],
   },
   {
-    name: 'Skyfalke Connect',
-    href: '/products/skyfalke-connect',
-    description: 'Unified connectivity and communication platform.',
-    Icon: HiOutlineGlobeAmericas,
+    label: 'Industry & infrastructure',
+    items: [
+      { name: 'Agriculture', href: '/industries/agriculture', description: 'Supply chains, agritech, and rural commerce.' },
+      { name: 'Automobile', href: '/industries/automobile', description: 'Connected mobility and customer experience.' },
+      { name: 'Engineering & Construction', href: '/industries/engineering-construction', description: 'Delivery, safety, and capital efficiency.' },
+      { name: 'Logistics', href: '/industries/logistics', description: 'Network design, visibility, and resilience.' },
+    ],
   },
 ];
 
-function Badge({ children, tone = 'neutral', inverted = false }) {
-  if (inverted) {
-    return (
-      <span className="ml-1.5 inline-flex items-center rounded-md bg-white/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-white ring-1 ring-white/25">
-        {children}
-      </span>
-    );
-  }
-  const tones = {
-    neutral: 'bg-slate-100 text-slate-700 ring-1 ring-slate-200/80',
-    accent: 'bg-primary-50 text-primary-800 ring-1 ring-primary-200/80',
-    trend: 'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200/70',
-  };
+const capabilityGroups = [
+  {
+    label: 'Strategy & transformation',
+    items: [
+      { name: 'AI', href: '/capabilities/ai', description: 'Strategy, governance, and responsible adoption.', badge: 'New' },
+      { name: 'Cloud & AI', href: '/capabilities/cloud-ai', description: 'Cloud foundations and AI built to run at scale.' },
+      { name: 'Digital', href: '/capabilities/digital', description: 'Products, channels, and operating models.' },
+    ],
+  },
+  {
+    label: 'Data & growth',
+    items: [
+      { name: 'Data & Technology', href: '/capabilities/data-technology', description: 'Platforms, analytics, and engineering.', badge: 'Trending' },
+      { name: 'Marketing & Sales', href: '/capabilities/marketing-sales', description: 'Growth, revenue, and commercial excellence.' },
+      { name: 'Geospatial', href: '/capabilities/geospatial', description: 'Location intelligence for planning and operations.' },
+    ],
+  },
+  {
+    label: 'Delivery & operations',
+    items: [
+      { name: 'Managed Services', href: '/capabilities/managed-services', description: 'Run, secure, and continuously improve.' },
+      { name: 'Construction', href: '/capabilities/construction', description: 'Digital delivery, site visibility, and project controls.' },
+    ],
+  },
+];
+
+const MENUS = {
+  industries: {
+    label: 'Industries',
+    groups: industryGroups,
+    allLink: { name: 'All industries', href: '/industries' },
+  },
+  capabilities: {
+    label: 'Capabilities',
+    groups: capabilityGroups,
+    allLink: { name: 'All capabilities', href: '/capabilities' },
+  },
+  how: {
+    label: 'How We Work',
+    groups: [
+      {
+        label: null,
+        items: [
+          { name: 'Solutions', href: '/how-we-work/solutions', description: 'What we deliver across the stack.' },
+          { name: 'Case Studies', href: '/how-we-work/case-studies', description: 'Evidence of outcomes and impact.' },
+          { name: 'From Idea to Impact', href: '/how-we-work/from-idea-to-impact', description: 'How engagements move end to end.' },
+        ],
+      },
+    ],
+    allLink: { name: 'All How We Work', href: '/how-we-work' },
+  },
+  about: {
+    label: 'About Us',
+    groups: [
+      {
+        label: 'Who we are',
+        items: [
+          { name: 'Our Commitments', href: '/about-us/commitments', description: 'Principles that guide our work.' },
+          { name: 'Our Diverse Meritocracy', href: '/about-us/meritocracy', description: 'Talent, equity, and performance.' },
+        ],
+      },
+      {
+        label: 'Impact',
+        items: [
+          { name: 'Social Responsibility', href: '/about-us/social-responsibility', description: 'Communities and stakeholders.' },
+          { name: 'Environmental Sustainability', href: '/about-us/environmental-sustainability', description: 'Climate and resource stewardship.' },
+        ],
+      },
+    ],
+    allLink: { name: 'All About Us', href: '/about-us' },
+  },
+};
+
+const MENU_ORDER = ['industries', 'capabilities', 'how', 'about'];
+
+// Plain text label: no box, ring or caps, so it reads as a quiet status note.
+function ItemBadge({ badge, dark = false }) {
+  if (!badge) return null;
+  const color = dark
+    ? badge === 'New' ? 'text-secondary-500' : 'text-emerald-300'
+    : badge === 'New' ? 'text-primary-700' : 'text-emerald-700';
+  return <span className={`text-[11px] font-semibold tracking-normal ${color}`}>{badge}</span>;
+}
+
+// Desktop mega panel: one column per group, text-only rows.
+function MegaColumns({ groups }) {
   return (
-    <span
-      className={`ml-1.5 inline-flex items-center rounded-md px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] ${tones[tone] || tones.neutral}`}
-    >
-      {children}
-    </span>
+    <div className="grid gap-10 lg:grid-cols-3 lg:gap-0">
+      {groups.map((group) => (
+        <div key={group.label} className="lg:px-8 first:lg:pl-0 last:lg:pr-0">
+          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/50">{group.label}</p>
+          <ul>
+            {group.items.map((item) => (
+              <li key={item.name} className="last:border-b-0">
+                <Link
+                  href={item.href}
+                  className="group block py-3.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
+                >
+                  <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-semibold leading-snug tracking-tight text-white group-hover:text-secondary-500">
+                    {item.name}
+                    <ItemBadge badge={item.badge} dark />
+                  </span>
+                  {item.description ? (
+                    <span className="mt-1 block text-xs leading-relaxed text-white/70">{item.description}</span>
+                  ) : null}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -259,7 +285,7 @@ const Header = () => {
         role="region"
         onMouseEnter={() => openDesktop(key)}
         onMouseLeave={scheduleCloseDesktop}
-        className="header-mega-animate fixed inset-x-0 z-[60] border-t border-slate-200/90 bg-white shadow-[0_24px_64px_-20px_rgba(15,23,42,0.14)]"
+        className="header-mega-animate fixed inset-x-0 z-[60] bg-primary-600 shadow-[0_24px_64px_-20px_rgba(15,23,42,0.14)]"
         style={{ top: headerHeight }}
       >
         <div className="mx-auto w-full max-w-[1280px] px-4 py-11 sm:px-6 lg:px-8">{children}</div>
@@ -267,57 +293,61 @@ const Header = () => {
     );
   };
 
-  const simplePanel = (key, items) =>
-    activeDesktop === key ? (
+  // Compact dropdown for the single-column menus (How We Work, About Us, Products).
+  const simplePanel = (key) => {
+    if (activeDesktop !== key) return null;
+    const menu = MENUS[key];
+    return (
       <div
         id={`${baseId}-panel-${key}`}
         role="menu"
         className="absolute left-0 top-full z-[60] min-w-[19.5rem] max-w-[22rem] pt-2"
       >
-        <div className="header-mega-animate border border-slate-200/90 bg-white py-1 shadow-[0_16px_48px_-12px_rgba(15,23,42,0.12)] ring-1 ring-slate-900/[0.03]">
-          {items.map((item) => {
-            const Icon = item.Icon;
-            return (
-              <Link
-                key={item.name}
-                href={item.href}
-                role="menuitem"
-                target={item.external ? '_blank' : undefined}
-                rel={item.external ? 'noopener noreferrer' : undefined}
-                className={`group flex items-start gap-3 px-3.5 py-3 ${TRANSITION} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 ${
-                  isActiveHref(item.href)
-                    ? 'bg-slate-50 text-primary-800'
-                    : 'text-slate-800 hover:bg-slate-50/90'
-                }`}
-              >
-                {Icon ? (
-                  <span
-                    className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center border border-slate-200/90 bg-slate-50/80 text-slate-500 ${TRANSITION} group-hover:border-slate-300 group-hover:text-primary-700`}
-                    aria-hidden
-                  >
-                    <Icon className="h-4 w-4" strokeWidth={1.5} />
-                  </span>
-                ) : null}
-                <span className="min-w-0 flex-1">
-                  <span className="flex items-center justify-between gap-2">
-                    <span className="text-[13px] font-semibold leading-snug tracking-tight text-slate-900 group-hover:text-primary-800">
-                      {item.name}
-                    </span>
-                    <HiOutlineChevronRight
-                      className={`h-4 w-4 shrink-0 text-slate-300 ${TRANSITION} group-hover:text-primary-600 group-hover:translate-x-0.5`}
-                      aria-hidden
-                    />
+        <div className="header-mega-animate bg-primary-600 py-2 shadow-[0_16px_48px_-12px_rgba(15,23,42,0.12)]">
+          {menu.groups.map((group, groupIdx) => (
+            <div key={group.label ?? `group-${groupIdx}`} className={groupIdx > 0 ? 'mt-1' : ''}>
+              {group.label ? (
+                <p className="px-4 pb-1 pt-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/50">
+                  {group.label}
+                </p>
+              ) : null}
+              {group.items.map((item) => (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  role="menuitem"
+                  target={item.external ? '_blank' : undefined}
+                  rel={item.external ? 'noopener noreferrer' : undefined}
+                  className={`block px-4 py-2.5 ${TRANSITION} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 ${
+                    isActiveHref(item.href)
+                      ? 'bg-white/10 text-secondary-500'
+                      : 'text-white/90 hover:bg-white/10'
+                  }`}
+                >
+                  <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-semibold leading-snug tracking-tight text-white">
+                    {item.name}
+                    <ItemBadge badge={item.badge} dark />
                   </span>
                   {item.description ? (
-                    <span className="mt-0.5 block text-xs leading-relaxed text-slate-500">{item.description}</span>
+                    <span className="mt-0.5 block text-xs leading-relaxed text-white/70">{item.description}</span>
                   ) : null}
-                </span>
-              </Link>
-            );
-          })}
+                </Link>
+              ))}
+            </div>
+          ))}
+          {menu.allLink ? (
+            <Link
+              href={menu.allLink.href}
+              role="menuitem"
+              className="block px-4 py-3 text-[13px] font-semibold text-secondary-500 hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
+            >
+              {menu.allLink.name}
+            </Link>
+          ) : null}
         </div>
       </div>
-    ) : null;
+    );
+  };
 
   const dropdownTriggerClass = (key) =>
     `group inline-flex items-center gap-1 rounded-md px-2.5 py-2 text-[13px] font-medium tracking-tight ${TRANSITION} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
@@ -339,16 +369,18 @@ const Header = () => {
     setMobileSection((prev) => (prev === id ? null : id));
   };
 
+  const closeMobile = () => setMobileOpen(false);
+
   return (
     <>
       <header
         ref={headerRef}
-        className={`fixed left-0 right-0 top-0 z-50 border-b ${TRANSITION} ${
+        className={`fixed left-0 right-0 top-0 z-50 ${TRANSITION} ${
           isTransparent
-            ? 'border-white/15 bg-transparent shadow-none'
+            ? 'bg-transparent shadow-none'
             : onDark
-              ? 'border-white/10 bg-[#303661] shadow-[0_8px_30px_-12px_rgba(0,0,0,0.25)] backdrop-blur-md'
-              : 'border-transparent bg-[#F8FAFC] shadow-none'
+              ? 'bg-[#303661] shadow-[0_8px_30px_-12px_rgba(0,0,0,0.25)] backdrop-blur-md'
+              : 'bg-[#F8FAFC] shadow-none'
         }`}
       >
         <nav
@@ -378,161 +410,68 @@ const Header = () => {
           </div>
 
           <div className="mx-2 hidden min-w-0 flex-1 flex-wrap items-center justify-center gap-1 lg:flex">
-                {/* Industries mega */}
+            {MENU_ORDER.map((key) => {
+              const menu = MENUS[key];
+              const isMega = key === 'industries' || key === 'capabilities';
+              return (
                 <div
+                  key={key}
                   className="relative"
-                  onMouseEnter={() => openDesktop('industries')}
+                  onMouseEnter={() => openDesktop(key)}
                   onMouseLeave={scheduleCloseDesktop}
                 >
                   <button
                     type="button"
-                    className={dropdownTriggerClass('industries')}
+                    className={dropdownTriggerClass(key)}
                     aria-haspopup="true"
-                    aria-expanded={activeDesktop === 'industries'}
-                    aria-controls={`${baseId}-panel-industries`}
-                    id={`${baseId}-btn-industries`}
-                    onFocus={() => openDesktop('industries')}
+                    aria-expanded={activeDesktop === key}
+                    aria-controls={`${baseId}-panel-${key}`}
+                    id={`${baseId}-btn-${key}`}
+                    onFocus={() => openDesktop(key)}
                     onBlur={(e) => {
                       if (!e.currentTarget.parentElement?.contains(e.relatedTarget)) scheduleCloseDesktop();
                     }}
-                    onClick={() =>
-                      setActiveDesktop((p) => (p === 'industries' ? null : 'industries'))
-                    }
+                    onClick={() => setActiveDesktop((p) => (p === key ? null : key))}
                   >
-                    Industries
-                    <HiChevronDown className={chevronNavClass(activeDesktop === 'industries')} aria-hidden />
+                    {menu.label}
+                    <HiChevronDown className={chevronNavClass(activeDesktop === key)} aria-hidden />
                   </button>
+                  {isMega ? null : simplePanel(key)}
                 </div>
+              );
+            })}
 
-                {/* Capabilities mega */}
-                <div
-                  className="relative"
-                  onMouseEnter={() => openDesktop('capabilities')}
-                  onMouseLeave={scheduleCloseDesktop}
-                >
-                  <button
-                    type="button"
-                    className={dropdownTriggerClass('capabilities')}
-                    aria-haspopup="true"
-                    aria-expanded={activeDesktop === 'capabilities'}
-                    aria-controls={`${baseId}-panel-capabilities`}
-                    id={`${baseId}-btn-capabilities`}
-                    onFocus={() => openDesktop('capabilities')}
-                    onBlur={(e) => {
-                      if (!e.currentTarget.parentElement?.contains(e.relatedTarget)) scheduleCloseDesktop();
-                    }}
-                    onClick={() =>
-                      setActiveDesktop((p) => (p === 'capabilities' ? null : 'capabilities'))
-                    }
-                  >
-                    Capabilities
-                    <HiChevronDown className={chevronNavClass(activeDesktop === 'capabilities')} aria-hidden />
-                  </button>
-                </div>
+            <Link href="/products" className={dropdownTriggerClass('products')}>
+              Products
+            </Link>
 
-                {/* How we work */}
-                <div
-                  className="relative"
-                  onMouseEnter={() => openDesktop('how')}
-                  onMouseLeave={scheduleCloseDesktop}
-                >
-                  <button
-                    type="button"
-                    className={dropdownTriggerClass('how')}
-                    aria-haspopup="true"
-                    aria-expanded={activeDesktop === 'how'}
-                    aria-controls={`${baseId}-panel-how`}
-                    id={`${baseId}-btn-how`}
-                    onFocus={() => openDesktop('how')}
-                    onBlur={(e) => {
-                      if (!e.currentTarget.parentElement?.contains(e.relatedTarget)) scheduleCloseDesktop();
-                    }}
-                    onClick={() => setActiveDesktop((p) => (p === 'how' ? null : 'how'))}
-                  >
-                    How We Work
-                    <HiChevronDown className={chevronNavClass(activeDesktop === 'how')} aria-hidden />
-                  </button>
-                  {simplePanel('how', howWeWork)}
-                </div>
+            <span
+              className={`mx-1 hidden h-5 w-px shrink-0 self-center lg:block ${onDark ? 'bg-white/15' : 'bg-slate-200/90'}`}
+              aria-hidden
+            />
 
-                {/* About */}
-                <div
-                  className="relative"
-                  onMouseEnter={() => openDesktop('about')}
-                  onMouseLeave={scheduleCloseDesktop}
-                >
-                  <button
-                    type="button"
-                    className={dropdownTriggerClass('about')}
-                    aria-haspopup="true"
-                    aria-expanded={activeDesktop === 'about'}
-                    aria-controls={`${baseId}-panel-about`}
-                    id={`${baseId}-btn-about`}
-                    onFocus={() => openDesktop('about')}
-                    onBlur={(e) => {
-                      if (!e.currentTarget.parentElement?.contains(e.relatedTarget)) scheduleCloseDesktop();
-                    }}
-                    onClick={() => setActiveDesktop((p) => (p === 'about' ? null : 'about'))}
-                  >
-                    About Us
-                    <HiChevronDown className={chevronNavClass(activeDesktop === 'about')} aria-hidden />
-                  </button>
-                  {simplePanel('about', aboutUs)}
-                </div>
+            <Link
+              href="/tech-ai"
+              className={`hidden lg:inline-flex items-center rounded-md px-2.5 py-2 text-[13px] font-medium tracking-tight underline-offset-[10px] ${TRANSITION} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                onDark
+                  ? 'text-white decoration-white/40 hover:underline hover:decoration-white focus-visible:outline-white'
+                  : 'text-slate-700 decoration-slate-300/80 hover:text-primary-700 hover:underline hover:decoration-primary-400/60 focus-visible:outline-primary-600'
+              }`}
+            >
+              Tech &amp; AI
+            </Link>
 
-                {/* Products */}
-                <div
-                  className="relative"
-                  onMouseEnter={() => openDesktop('products')}
-                  onMouseLeave={scheduleCloseDesktop}
-                >
-                  <button
-                    type="button"
-                    className={dropdownTriggerClass('products')}
-                    aria-haspopup="true"
-                    aria-expanded={activeDesktop === 'products'}
-                    aria-controls={`${baseId}-panel-products`}
-                    id={`${baseId}-btn-products`}
-                    onFocus={() => openDesktop('products')}
-                    onBlur={(e) => {
-                      if (!e.currentTarget.parentElement?.contains(e.relatedTarget)) scheduleCloseDesktop();
-                    }}
-                    onClick={() => setActiveDesktop((p) => (p === 'products' ? null : 'products'))}
-                  >
-                    Products
-                    <HiChevronDown className={chevronNavClass(activeDesktop === 'products')} aria-hidden />
-                  </button>
-                  {simplePanel('products', products)}
-                </div>
-
-                <span
-                  className={`mx-1 hidden h-5 w-px shrink-0 self-center lg:block ${onDark ? 'bg-white/15' : 'bg-slate-200/90'}`}
-                  aria-hidden
-                />
-
-                <Link
-                  href="/tech-ai"
-                  className={`hidden lg:inline-flex items-center rounded-md px-2.5 py-2 text-[13px] font-medium tracking-tight underline-offset-[10px] ${TRANSITION} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
-                    onDark
-                      ? 'text-white decoration-white/40 hover:underline hover:decoration-white focus-visible:outline-white'
-                      : 'text-slate-700 decoration-slate-300/80 hover:text-primary-700 hover:underline hover:decoration-primary-400/60 focus-visible:outline-primary-600'
-                  }`}
-                >
-                  Tech &amp; AI
-                </Link>
-
-                <Link
-                  href="/sustainability"
-                  className={`hidden lg:inline-flex rounded-md px-2.5 py-2 text-[13px] font-medium tracking-tight underline-offset-[10px] ${TRANSITION} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
-                    onDark
-                      ? 'text-white decoration-white/40 hover:underline hover:decoration-white focus-visible:outline-white'
-                      : 'text-slate-700 decoration-slate-300/80 hover:text-primary-700 hover:underline hover:decoration-primary-400/60 focus-visible:outline-primary-600'
-                  }`}
-                >
-                  Sustainability
-                </Link>
-
-            </div>
+            <Link
+              href="/sustainability"
+              className={`hidden lg:inline-flex rounded-md px-2.5 py-2 text-[13px] font-medium tracking-tight underline-offset-[10px] ${TRANSITION} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                onDark
+                  ? 'text-white decoration-white/40 hover:underline hover:decoration-white focus-visible:outline-white'
+                  : 'text-slate-700 decoration-slate-300/80 hover:text-primary-700 hover:underline hover:decoration-primary-400/60 focus-visible:outline-primary-600'
+              }`}
+            >
+              Sustainability
+            </Link>
+          </div>
 
           <div className="flex shrink-0 items-center gap-3">
             <button
@@ -573,144 +512,46 @@ const Header = () => {
         {megaPanel(
           'industries',
           <div>
-            <div className="mb-10 flex flex-col gap-4 border-b border-slate-200/90 pb-8 sm:flex-row sm:items-end sm:justify-between">
+            <div className="mb-10 flex flex-col gap-4 pb-2 sm:flex-row sm:items-end sm:justify-between">
               <div className="max-w-xl">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-400">Industries</p>
-                <h2 className="mt-2 text-xl font-semibold tracking-tight text-slate-900">Sector depth, enterprise rigor</h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-500">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/50">Industries</p>
+                <h2 className="mt-2 text-xl font-semibold tracking-tight text-white">Sector depth, enterprise rigor</h2>
+                <p className="mt-2 text-sm leading-relaxed text-white/70">
                   Explore how we support transformation and growth across regulated and commercial environments.
                 </p>
               </div>
               <Link
                 href="/industries"
-                className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-primary-700 hover:text-primary-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
+                className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-secondary-500 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
               >
                 All industries
                 <HiOutlineArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             </div>
-            <div className="grid gap-10 lg:grid-cols-3 lg:gap-0 lg:divide-x lg:divide-slate-200/80">
-              {INDUSTRY_CHUNKS.map((chunk, colIdx) => (
-                <div
-                  key={INDUSTRY_COLUMN_LABELS[colIdx]}
-                  className="lg:px-8 first:lg:pl-0 last:lg:pr-0"
-                >
-                  <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">
-                    {INDUSTRY_COLUMN_LABELS[colIdx]}
-                  </p>
-                  <ul className="space-y-0">
-                    {chunk.map((row) => {
-                      const Icon = row.Icon;
-                      return (
-                        <li key={row.name} className="border-b border-slate-100 last:border-b-0">
-                          <Link
-                            href={row.href}
-                            className="group flex items-start gap-3.5 py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
-                          >
-                            {Icon ? (
-                              <span
-                                className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center border border-slate-200/90 bg-slate-50 text-slate-500 ${TRANSITION} group-hover:border-primary-200/80 group-hover:bg-white group-hover:text-primary-700`}
-                                aria-hidden
-                              >
-                                <Icon className="h-[1.125rem] w-[1.125rem]" strokeWidth={1.5} />
-                              </span>
-                            ) : null}
-                            <span className="min-w-0 flex-1">
-                              <span className="flex items-start justify-between gap-3">
-                                <span className="text-[13px] font-semibold leading-snug tracking-tight text-slate-900 group-hover:text-primary-800">
-                                  {row.name}
-                                </span>
-                                <HiOutlineChevronRight
-                                  className={`mt-0.5 h-4 w-4 shrink-0 text-slate-300 ${TRANSITION} group-hover:text-primary-600 group-hover:translate-x-0.5`}
-                                  aria-hidden
-                                />
-                              </span>
-                              {row.description ? (
-                                <span className="mt-1 block text-xs leading-relaxed text-slate-500">{row.description}</span>
-                              ) : null}
-                            </span>
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              ))}
-            </div>
+            <MegaColumns groups={industryGroups} />
           </div>
         )}
 
         {megaPanel(
           'capabilities',
           <div>
-            <div className="mb-10 flex flex-col gap-4 border-b border-slate-200/90 pb-8 sm:flex-row sm:items-end sm:justify-between">
+            <div className="mb-10 flex flex-col gap-4 pb-2 sm:flex-row sm:items-end sm:justify-between">
               <div className="max-w-xl">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-400">Capabilities</p>
-                <h2 className="mt-2 text-xl font-semibold tracking-tight text-slate-900">How we deliver value</h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-500">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/50">Capabilities</p>
+                <h2 className="mt-2 text-xl font-semibold tracking-tight text-white">How we deliver value</h2>
+                <p className="mt-2 text-sm leading-relaxed text-white/70">
                   Integrated services from strategy through execution-aligned to outcomes, not silos.
                 </p>
               </div>
               <Link
                 href="/capabilities"
-                className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-primary-700 hover:text-primary-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
+                className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-secondary-500 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
               >
                 All capabilities
                 <HiOutlineArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             </div>
-            <div className="grid gap-10 lg:grid-cols-3 lg:gap-0 lg:divide-x lg:divide-slate-200/80">
-              {CAPABILITY_CHUNKS.map((chunk, colIdx) => (
-                <div
-                  key={CAPABILITY_COLUMN_LABELS[colIdx]}
-                  className="lg:px-8 first:lg:pl-0 last:lg:pr-0"
-                >
-                  <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">
-                    {CAPABILITY_COLUMN_LABELS[colIdx]}
-                  </p>
-                  <ul className="space-y-0">
-                    {chunk.map((cap) => {
-                      const Icon = cap.Icon;
-                      return (
-                        <li key={cap.name} className="border-b border-slate-100 last:border-b-0">
-                          <Link
-                            href={cap.href}
-                            className="group flex items-start gap-3.5 py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
-                          >
-                            {Icon ? (
-                              <span
-                                className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center border border-slate-200/90 bg-slate-50 text-slate-500 ${TRANSITION} group-hover:border-primary-200/80 group-hover:bg-white group-hover:text-primary-700`}
-                                aria-hidden
-                              >
-                                <Icon className="h-[1.125rem] w-[1.125rem]" strokeWidth={1.5} />
-                              </span>
-                            ) : null}
-                            <span className="min-w-0 flex-1">
-                              <span className="flex items-start justify-between gap-3">
-                                <span className="min-w-0 flex flex-wrap items-center gap-x-2 gap-y-1">
-                                  <span className="text-[13px] font-semibold leading-snug tracking-tight text-slate-900 group-hover:text-primary-800">
-                                    {cap.name}
-                                  </span>
-                                  {cap.badge === 'New' ? <Badge tone="accent">New</Badge> : null}
-                                  {cap.badge === 'Trending' ? <Badge tone="trend">Trending</Badge> : null}
-                                </span>
-                                <HiOutlineChevronRight
-                                  className={`mt-0.5 h-4 w-4 shrink-0 text-slate-300 ${TRANSITION} group-hover:text-primary-600 group-hover:translate-x-0.5`}
-                                  aria-hidden
-                                />
-                              </span>
-                              {cap.description ? (
-                                <span className="mt-1 block text-xs leading-relaxed text-slate-500">{cap.description}</span>
-                              ) : null}
-                            </span>
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              ))}
-            </div>
+            <MegaColumns groups={capabilityGroups} />
           </div>
         )}
       </header>
@@ -722,7 +563,7 @@ const Header = () => {
             type="button"
             className="absolute inset-0 bg-slate-900/40 backdrop-blur-[2px]"
             aria-label="Close menu"
-            onClick={() => setMobileOpen(false)}
+            onClick={closeMobile}
           />
           <div
             className="header-mega-animate absolute inset-0 flex max-h-[100dvh] flex-col bg-[#F8FAFC] max-sm:rounded-none sm:left-auto sm:right-0 sm:top-0 sm:h-full sm:max-w-md sm:border-l sm:border-slate-200/90 sm:shadow-2xl"
@@ -737,7 +578,7 @@ const Header = () => {
               <button
                 type="button"
                 className="rounded-lg p-2 text-slate-600 hover:bg-slate-200/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
-                onClick={() => setMobileOpen(false)}
+                onClick={closeMobile}
               >
                 <HiXMark className="h-6 w-6" aria-hidden />
                 <span className="sr-only">Close</span>
@@ -746,239 +587,76 @@ const Header = () => {
 
             <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-5">
               <div className="space-y-1">
-                <div className="rounded-lg border border-slate-200/80 bg-white/90">
-                  <button
-                    type="button"
-                    className="flex w-full items-center justify-between px-4 py-3.5 text-left text-sm font-semibold text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
-                    aria-expanded={mobileSection === 'industries'}
-                    onClick={() => toggleMobileSection('industries')}
-                  >
-                    Industries
-                    <HiChevronDown
-                      className={`h-4 w-4 text-slate-500 ${TRANSITION} ${mobileSection === 'industries' ? 'rotate-180' : ''}`}
-                    />
-                  </button>
-                  {mobileSection === 'industries' ? (
-                    <div className="border-t border-slate-100 px-2 py-2">
-                      {industries.map((row) => {
-                        const Icon = row.Icon;
-                        return (
-                          <Link
-                            key={row.name}
-                            href={row.href}
-                            className="flex items-start gap-3 rounded-md px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
-                            onClick={() => setMobileOpen(false)}
-                          >
-                            {Icon ? (
-                              <span
-                                className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center border border-slate-200/90 bg-slate-50 text-slate-500"
-                                aria-hidden
-                              >
-                                <Icon className="h-3.5 w-3.5" />
-                              </span>
-                            ) : null}
-                            <span className="min-w-0">
-                              <span className="font-semibold text-slate-900">{row.name}</span>
-                              {row.description ? (
-                                <span className="mt-0.5 block text-xs leading-relaxed text-slate-500">{row.description}</span>
+                {MENU_ORDER.map((key) => {
+                  const menu = MENUS[key];
+                  const open = mobileSection === key;
+                  return (
+                    <div key={key} className="rounded-lg border border-slate-200/80 bg-white/90">
+                      <button
+                        type="button"
+                        className="flex w-full items-center justify-between px-4 py-3.5 text-left text-sm font-semibold text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
+                        aria-expanded={open}
+                        onClick={() => toggleMobileSection(key)}
+                      >
+                        {menu.label}
+                        <HiChevronDown className={`h-4 w-4 text-slate-500 ${TRANSITION} ${open ? 'rotate-180' : ''}`} />
+                      </button>
+                      {open ? (
+                        <div className="border-t border-slate-100 px-2 py-2">
+                          {menu.groups.map((group, groupIdx) => (
+                            <div key={group.label ?? `group-${groupIdx}`} className="pb-1 last:pb-0">
+                              {group.label ? (
+                                <p className="px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+                                  {group.label}
+                                </p>
                               ) : null}
-                            </span>
-                          </Link>
-                        );
-                      })}
+                              {group.items.map((item) => (
+                                <Link
+                                  key={item.name}
+                                  href={item.href}
+                                  target={item.external ? '_blank' : undefined}
+                                  rel={item.external ? 'noopener noreferrer' : undefined}
+                                  className="block rounded-md px-3 py-2.5 text-sm text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
+                                  onClick={closeMobile}
+                                >
+                                  <span className="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold text-slate-900">
+                                    {item.name}
+                                    <ItemBadge badge={item.badge} />
+                                  </span>
+                                  {item.description ? (
+                                    <span className="mt-0.5 block text-xs leading-relaxed text-slate-500">{item.description}</span>
+                                  ) : null}
+                                </Link>
+                              ))}
+                            </div>
+                          ))}
+                          {menu.allLink ? (
+                            <Link
+                              href={menu.allLink.href}
+                              className="mt-1 block rounded-md border-t border-slate-100 px-3 pb-1 pt-3 text-[13px] font-semibold text-primary-700 hover:text-primary-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
+                              onClick={closeMobile}
+                            >
+                              {menu.allLink.name}
+                            </Link>
+                          ) : null}
+                        </div>
+                      ) : null}
                     </div>
-                  ) : null}
-                </div>
-
-                <div className="rounded-lg border border-slate-200/80 bg-white/90">
-                  <button
-                    type="button"
-                    className="flex w-full items-center justify-between px-4 py-3.5 text-left text-sm font-semibold text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
-                    aria-expanded={mobileSection === 'capabilities'}
-                    onClick={() => toggleMobileSection('capabilities')}
-                  >
-                    Capabilities
-                    <HiChevronDown
-                      className={`h-4 w-4 text-slate-500 ${TRANSITION} ${mobileSection === 'capabilities' ? 'rotate-180' : ''}`}
-                    />
-                  </button>
-                  {mobileSection === 'capabilities' ? (
-                    <div className="border-t border-slate-100 px-2 py-2">
-                      {capabilities.map((cap) => {
-                        const Icon = cap.Icon;
-                        return (
-                          <Link
-                            key={cap.name}
-                            href={cap.href}
-                            className="flex items-start gap-3 rounded-md px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
-                            onClick={() => setMobileOpen(false)}
-                          >
-                            {Icon ? (
-                              <span
-                                className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center border border-slate-200/90 bg-slate-50 text-slate-500"
-                                aria-hidden
-                              >
-                                <Icon className="h-3.5 w-3.5" />
-                              </span>
-                            ) : null}
-                            <span className="min-w-0">
-                              <span className="font-semibold text-slate-900">
-                                {cap.name}
-                                {cap.badge === 'New' ? <Badge tone="accent">New</Badge> : null}
-                                {cap.badge === 'Trending' ? <Badge tone="trend">Trending</Badge> : null}
-                              </span>
-                              {cap.description ? (
-                                <span className="mt-0.5 block text-xs leading-relaxed text-slate-500">{cap.description}</span>
-                              ) : null}
-                            </span>
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  ) : null}
-                </div>
-
-                <div className="rounded-lg border border-slate-200/80 bg-white/90">
-                  <button
-                    type="button"
-                    className="flex w-full items-center justify-between px-4 py-3.5 text-left text-sm font-semibold text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
-                    aria-expanded={mobileSection === 'how'}
-                    onClick={() => toggleMobileSection('how')}
-                  >
-                    How We Work
-                    <HiChevronDown
-                      className={`h-4 w-4 text-slate-500 ${TRANSITION} ${mobileSection === 'how' ? 'rotate-180' : ''}`}
-                    />
-                  </button>
-                  {mobileSection === 'how' ? (
-                    <div className="border-t border-slate-100 px-2 py-2">
-                      {howWeWork.map((item) => {
-                        const Icon = item.Icon;
-                        return (
-                          <Link
-                            key={item.name}
-                            href={item.href}
-                            className="flex items-start gap-3 rounded-md px-3 py-2.5 text-sm text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
-                            onClick={() => setMobileOpen(false)}
-                          >
-                            {Icon ? (
-                              <span
-                                className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center border border-slate-200/90 bg-slate-50 text-slate-500"
-                                aria-hidden
-                              >
-                                <Icon className="h-3.5 w-3.5" />
-                              </span>
-                            ) : null}
-                            <span className="min-w-0">
-                              <span className="font-semibold text-slate-900">{item.name}</span>
-                              {item.description ? (
-                                <span className="mt-0.5 block text-xs leading-relaxed text-slate-500">{item.description}</span>
-                              ) : null}
-                            </span>
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  ) : null}
-                </div>
-
-                <div className="rounded-lg border border-slate-200/80 bg-white/90">
-                  <button
-                    type="button"
-                    className="flex w-full items-center justify-between px-4 py-3.5 text-left text-sm font-semibold text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
-                    aria-expanded={mobileSection === 'about'}
-                    onClick={() => toggleMobileSection('about')}
-                  >
-                    About Us
-                    <HiChevronDown
-                      className={`h-4 w-4 text-slate-500 ${TRANSITION} ${mobileSection === 'about' ? 'rotate-180' : ''}`}
-                    />
-                  </button>
-                  {mobileSection === 'about' ? (
-                    <div className="border-t border-slate-100 px-2 py-2">
-                      {aboutUs.map((item) => {
-                        const Icon = item.Icon;
-                        return (
-                          <Link
-                            key={item.name}
-                            href={item.href}
-                            className="flex items-start gap-3 rounded-md px-3 py-2.5 text-sm text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
-                            onClick={() => setMobileOpen(false)}
-                          >
-                            {Icon ? (
-                              <span
-                                className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center border border-slate-200/90 bg-slate-50 text-slate-500"
-                                aria-hidden
-                              >
-                                <Icon className="h-3.5 w-3.5" />
-                              </span>
-                            ) : null}
-                            <span className="min-w-0">
-                              <span className="font-semibold text-slate-900">{item.name}</span>
-                              {item.description ? (
-                                <span className="mt-0.5 block text-xs leading-relaxed text-slate-500">{item.description}</span>
-                              ) : null}
-                            </span>
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  ) : null}
-                </div>
-
-                <div className="rounded-lg border border-slate-200/80 bg-white/90">
-                  <button
-                    type="button"
-                    className="flex w-full items-center justify-between px-4 py-3.5 text-left text-sm font-semibold text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
-                    aria-expanded={mobileSection === 'products'}
-                    onClick={() => toggleMobileSection('products')}
-                  >
-                    Products
-                    <HiChevronDown
-                      className={`h-4 w-4 text-slate-500 ${TRANSITION} ${mobileSection === 'products' ? 'rotate-180' : ''}`}
-                    />
-                  </button>
-                  {mobileSection === 'products' ? (
-                    <div className="border-t border-slate-100 px-2 py-2">
-                      {products.map((item) => {
-                        const Icon = item.Icon;
-                        return (
-                          <Link
-                            key={item.name}
-                            href={item.href}
-                            target={item.external ? '_blank' : undefined}
-                            rel={item.external ? 'noopener noreferrer' : undefined}
-                            className="flex items-start gap-3 rounded-md px-3 py-2.5 text-sm text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
-                            onClick={() => setMobileOpen(false)}
-                          >
-                            {Icon ? (
-                              <span
-                                className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center border border-slate-200/90 bg-slate-50 text-slate-500"
-                                aria-hidden
-                              >
-                                <Icon className="h-3.5 w-3.5" />
-                              </span>
-                            ) : null}
-                            <span className="min-w-0">
-                              <span className="font-semibold text-slate-900">
-                                {item.name}
-                                {item.badge === 'New' ? <Badge tone="accent">New</Badge> : null}
-                              </span>
-                              {item.description ? (
-                                <span className="mt-0.5 block text-xs leading-relaxed text-slate-500">{item.description}</span>
-                              ) : null}
-                            </span>
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  ) : null}
-                </div>
+                  );
+                })}
 
                 <Link
-                  href="/services/ict-strategy"
+                  href="/products"
                   className="block rounded-lg border border-slate-200/80 bg-white/90 px-4 py-3.5 text-sm font-semibold text-slate-900 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
-                  onClick={() => setMobileOpen(false)}
+                  onClick={closeMobile}
+                >
+                  Products
+                </Link>
+
+                <Link
+                  href="/tech-ai"
+                  className="block rounded-lg border border-slate-200/80 bg-white/90 px-4 py-3.5 text-sm font-semibold text-slate-900 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
+                  onClick={closeMobile}
                 >
                   Tech &amp; AI
                 </Link>
@@ -986,11 +664,10 @@ const Header = () => {
                 <Link
                   href="/about-us/environmental-sustainability"
                   className="block rounded-lg border border-slate-200/80 bg-white/90 px-4 py-3.5 text-sm font-semibold text-slate-900 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
-                  onClick={() => setMobileOpen(false)}
+                  onClick={closeMobile}
                 >
                   Sustainability
                 </Link>
-
               </div>
             </div>
 

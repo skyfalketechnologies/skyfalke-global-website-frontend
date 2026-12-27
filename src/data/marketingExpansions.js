@@ -64,6 +64,42 @@ export const MARKETING_EXPANSIONS = {
         { title: 'Cost and performance optimization', body: 'Regular reviews right-size resources and tune workloads for efficiency and speed.' },
       ]
     ),
+    'cloud-ai': p(
+      [
+        'Cloud and AI are now one decision, not two. The platform that runs your applications determines how quickly models can be built, grounded, deployed and monitored, and how safely company data can be used.',
+        'As a Google Cloud partner, Skyfalke designs the foundations first: landing zones, networking, identity, and a data platform on BigQuery. AI services on Vertex AI and Gemini are then layered on top, with the controls security and compliance teams expect.',
+        'We measure success by delivered use cases, unit cost per prediction or workflow, and the time it takes to move a model or agent from idea to production.',
+      ],
+      [
+        { title: 'Google Cloud foundations', body: 'Secure, repeatable projects, networking and identity on Google Cloud, with policy guardrails and cost controls set up from the start.' },
+        { title: 'Vertex AI and Gemini', body: 'Model selection in Model Garden, Gemini for reasoning and generation, and grounded AI assistants or agents built with Vertex AI Agent Builder, connected to your own data.' },
+        { title: 'Data platform and MLOps', body: 'BigQuery for data and analytics, Looker for reporting, and Vertex AI pipelines with monitoring for drift, quality and rollback after launch.' },
+      ]
+    ),
+    geospatial: p(
+      [
+        'Most business decisions have a location attached: where customers are, where assets sit, how goods move and where demand is growing. Spatial data is often collected but rarely joined to the systems where decisions are made.',
+        'We help organisations source, clean and combine location data with operational records, then present it as maps and analytics inside existing tools, not as a separate GIS silo.',
+        'Typical outcomes include better site selection, shorter routes, fewer missed service visits and clearer views of coverage and risk across regions.',
+      ],
+      [
+        { title: 'Spatial data foundations', body: 'We assess available sources, set standards for coordinates, boundaries and updates, and build the pipelines that keep them current.' },
+        { title: 'Mapping and analytics', body: 'Interactive maps and dashboards that answer specific operational questions, with access controlled by role.' },
+        { title: 'Routing and asset tracking', body: 'Route optimisation, geofencing and asset visibility connected to dispatch, maintenance and customer systems.' },
+      ]
+    ),
+    construction: p(
+      [
+        'Construction projects lose value when information arrives late: a delayed drawing, an unapproved change, or a site report that is a week old. The cost is usually found at month end, when it is hardest to recover.',
+        'Skyfalke connects the design, procurement, site and finance records that already exist, so project leaders see progress against plan and budget as work happens.',
+        'Our approach is pragmatic: we start with the reports and decisions that matter most, digitise site processes that are currently paper-based, and expand once the team trusts the numbers.',
+      ],
+      [
+        { title: 'Project controls', body: 'Schedule, cost and risk tracked against baseline, with early warnings when forecasts drift from plan.' },
+        { title: 'Site, safety and quality', body: 'Digital inspections, incident reporting and quality checklists that work offline and feed one record.' },
+        { title: 'Procurement and handover', body: 'Supplier, equipment and document control through to asset registers and operations handover.' },
+      ]
+    ),
   },
   howWeWork: {
     solutions: p(
